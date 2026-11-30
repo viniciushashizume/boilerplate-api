@@ -4,6 +4,8 @@ import {
     criarJogo,
     atualizarJogo,
     removerJogo,
+    listarJogosAtivos,
+    listarJogosPorGenero,
 } from "../services/jogoService.js";
 
 // Controller: recebe req e res, chama o service e responde
@@ -70,4 +72,17 @@ export async function remover(req, res) {
     } catch (erro) {
         res.status(400).send({ erro: erro.message });
     }
+}
+
+// GET /jogos/ativos: só os jogos à venda (200)
+export async function listarAtivos(req, res) {
+    let jogos = await listarJogosAtivos();
+    res.send(jogos);
+}
+
+// GET /jogos/genero/:genero: jogos de um gênero (200)
+// Lista vazia não é erro: responde 200 com []
+export async function listarPorGenero(req, res) {
+    let jogos = await listarJogosPorGenero(req.params.genero);
+    res.send(jogos);
 }

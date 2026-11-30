@@ -20,6 +20,13 @@ let avaliacaoSchema = new mongoose.Schema({
             trim: true,
             required: [true, "O nome do autor é obrigatório"],
         },
+        email: {
+            // O e-mail liga o autor às compras dele (regra: só avalia quem comprou)
+            type: String,
+            trim: true,
+            lowercase: true,
+            required: [true, "O e-mail do autor é obrigatório"],
+        },
     },
     recomendado: {
         // true: "Recomendado" / false: "Não recomendado"

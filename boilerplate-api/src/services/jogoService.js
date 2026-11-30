@@ -4,10 +4,12 @@ import {
     salvar,
     atualizarPorId,
     removerPorId,
+    buscarAtivos,
+    buscarPorGenero,
 } from "../repositories/jogoRepository.js";
 
 // Service: as regras de negócio
-// Por enquanto só repassa para o repository: as regras entram na aula 5
+// O Jogo não tem regra de negócio: as validações do Model já bastam
 
 export async function listarJogos() {
     return await buscarTodos();
@@ -27,4 +29,12 @@ export async function atualizarJogo(id, dados) {
 
 export async function removerJogo(id) {
     return await removerPorId(id);
+}
+
+export async function listarJogosAtivos() {
+    return await buscarAtivos();
+}
+
+export async function listarJogosPorGenero(genero) {
+    return await buscarPorGenero(genero);
 }

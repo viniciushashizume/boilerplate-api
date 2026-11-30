@@ -4,6 +4,7 @@ import {
     criarCompra,
     atualizarCompra,
     removerCompra,
+    listarComprasDoCliente,
 } from "../services/compraService.js";
 
 // Controller: recebe req e res, chama o service e responde
@@ -70,4 +71,19 @@ export async function remover(req, res) {
     } catch (erro) {
         res.status(400).send({ erro: erro.message });
     }
+}
+
+// POST /compras/cliente: as compras de um cliente (200 ou 400)
+// O filtro vem no body: { "email": "ana@email.com" }
+export async function listarDoCliente(req, res) {
+    // Sem o e-mail no body, nem vai ao banco
+    if (!req.body.email) {
+        return res.status(400).send({ erro: "Informe o email no body" });
+    }
+
+    // O Model salva o e-mail sem espaços e em minúsculas: a busca usa o mesmo formato
+    let email = req.body.email.trim().toLowerCase();
+
+    let compras = await listarComprasDoCliente(email);
+    res.send(compras);
 }

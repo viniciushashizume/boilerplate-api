@@ -4,6 +4,7 @@ import {
     criarAvaliacao,
     atualizarAvaliacao,
     removerAvaliacao,
+    listarAvaliacoesDoJogo,
 } from "../services/avaliacaoService.js";
 
 // Controller: recebe req e res, chama o service e responde
@@ -70,4 +71,10 @@ export async function remover(req, res) {
     } catch (erro) {
         res.status(400).send({ erro: erro.message });
     }
+}
+
+// GET /avaliacoes/jogo/:jogoId: as avaliações de um jogo (200)
+export async function listarDoJogo(req, res) {
+    let avaliacoes = await listarAvaliacoesDoJogo(req.params.jogoId);
+    res.send(avaliacoes);
 }

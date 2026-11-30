@@ -15,11 +15,17 @@ export async function salvar(dados) {
 }
 
 export async function atualizarPorId(id, dados) {
-    return await Jogo.findByIdAndUpdate(id, dados);
+    // runValidators: o PUT também passa pelas validações do Schema
+    return await Jogo.findByIdAndUpdate(id, dados, { runValidators: true });
 }
 
 export async function removerPorId(id) {
     return await Jogo.findByIdAndDelete(id);
+}
+
+// Filtro: só os jogos à venda (ativo: true)
+export async function buscarAtivos() {
+    return await Jogo.find({ ativo: true });
 }
 
 // Filtro: os jogos de um gênero (para o catálogo)

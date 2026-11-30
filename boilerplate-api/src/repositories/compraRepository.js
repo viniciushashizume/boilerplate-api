@@ -15,7 +15,8 @@ export async function salvar(dados) {
 }
 
 export async function atualizarPorId(id, dados) {
-    return await Compra.findByIdAndUpdate(id, dados);
+    // runValidators: o PUT também passa pelas validações do Schema
+    return await Compra.findByIdAndUpdate(id, dados, { runValidators: true });
 }
 
 export async function removerPorId(id) {
