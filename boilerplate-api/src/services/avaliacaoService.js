@@ -23,14 +23,6 @@ export async function buscarAvaliacao(id) {
 // 1. O jogo precisa existir (e o título vem do banco, não do body)
 // 2. Só avalia quem tem uma compra APROVADA do jogo
 export async function criarAvaliacao(dados) {
-    if (!dados.jogo || !dados.jogo.id) {
-        throw new Error("Informe o _id do jogo avaliado");
-    }
-
-    if (!dados.autor || !dados.autor.email) {
-        throw new Error("O e-mail do autor é obrigatório");
-    }
-
     let jogo = await buscarJogoPorId(dados.jogo.id);
 
     if (jogo === null) {

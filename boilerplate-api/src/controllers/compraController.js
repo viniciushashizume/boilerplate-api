@@ -76,11 +76,6 @@ export async function remover(req, res) {
 // POST /compras/cliente: as compras de um cliente (200 ou 400)
 // O filtro vem no body: { "email": "ana@email.com" }
 export async function listarDoCliente(req, res) {
-    // Sem o e-mail no body, nem vai ao banco
-    if (!req.body.email) {
-        return res.status(400).send({ erro: "Informe o email no body" });
-    }
-
     // O Model salva o e-mail sem espaços e em minúsculas: a busca usa o mesmo formato
     let email = req.body.email.trim().toLowerCase();
 

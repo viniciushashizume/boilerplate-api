@@ -1,7 +1,7 @@
 {
-    "name": "boilerplate-api",
+    "name": "gamestore-api",
     "version": "1.0.0",
-    "description": "Boilerplate de API em camadas: Express + Mongoose",
+    "description": "API de uma loja de jogos digitais no estilo Steam: jogos, compras e avaliações",
     "type": "module",
     "main": "src/server.js",
     "scripts": {
@@ -9,6 +9,7 @@
     },
     "license": "MIT",
     "dependencies": {
+        "bcryptjs": "^3.0.3",
         "dotenv": "^18.0.10",
         "express": "^5.3.0",
         "mongoose": "^9.12.1"

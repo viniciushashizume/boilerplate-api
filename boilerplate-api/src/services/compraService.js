@@ -21,15 +21,11 @@ export async function buscarCompra(id) {
 }
 
 // Regras da compra:
-// 1. precisa ter pelo menos 1 jogo e sem jogo repetido
-// 2. cada jogo precisa existir e estar à venda (ativo)
-// 3.cliente nao pode comprar um jogo que já tem
-// 4. titulo, preço e total vêm do BD, com o desconto aplicado: nunca do body
+// 1. Precisa ter pelo menos 1 jogo, sem jogo repetido
+// 2. Cada jogo precisa existir e estar à venda (ativo)
+// 3. O cliente não pode comprar um jogo que já tem
+// 4. Título, preço e total vêm do BANCO, com o desconto aplicado: nunca do body
 export async function criarCompra(dados) {
-    if (!dados.cliente || !dados.cliente.email) {
-        throw new Error("O e-mail do cliente é obrigatório");
-    }
-
     if (!dados.itens || dados.itens.length === 0) {
         throw new Error("A compra precisa de pelo menos 1 jogo");
     }
@@ -60,7 +56,7 @@ export async function criarCompra(dados) {
             throw new Error(`${jogo.titulo} não está mais à venda`);
         }
 
-        // copras canceladas ou reembolsadas não contam: o cliente pode comprar de novo
+        // Compras canceladas ou reembolsadas não contam: o cliente pode comprar de novo
         let compras = await buscarComprasDoJogo(email, jogoId);
         let comprasValidas = compras.filter((compra) => {
             return compra.status !== "Cancelada" && compra.status !== "Reembolsada";
@@ -70,7 +66,7 @@ export async function criarCompra(dados) {
             throw new Error(`Você já tem o jogo ${jogo.titulo}`);
         }
 
-        // preço com desconto, arredondado em 2 casas
+        // Preço com desconto, arredondado em 2 casas
         let preco = jogo.preco - (jogo.preco * jogo.desconto) / 100;
         preco = Math.round(preco * 100) / 100;
 
@@ -84,11 +80,13 @@ export async function criarCompra(dados) {
     return await salvar(dados);
 }
 
-// regras da atualização:
+// Regras da atualização:
+// 1. O total não muda pelo PUT: só a API calcula
+// 2. Uma compra reembolsada não pode mudar de status
 export async function atualizarCompra(id, dados) {
     let compra = await buscarPorId(id);
 
-    // nao existe: devolve null e o controller responde 404
+    // Não existe: devolve null e o controller responde 404
     if (compra === null) {
         return null;
     }
